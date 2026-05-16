@@ -62,7 +62,7 @@ if len(sys.argv) != 5:
 
 host = sys.argv[1]
 port = 1015
-command = sys.argv[2]
+command = sys.argv[2].lower()
 flag_id = sys.argv[3]
 flag = sys.argv[4]
 
