@@ -1,0 +1,32 @@
+version: '3'
+
+services:
+  vuln-service:
+    build: ./vuln-service
+    image: 2025-cybersibir-service-mspd:latest
+    ports:
+      - "1015:1015"
+    volumes:
+      - ./vuln-service/service/templates:/app/templates
+      - ./vuln-service/service/static:/app/static
+      - ./vuln-service/db:/app/db
+    environment:
+      GO_ENV: production
+    restart: unless-stopped
+    networks:
+      - ctf01d_automation_training_net
+
+  ctf01d-automation-training:
+    image: sea5kg/ctf01d-automation-training:v1.0.0
+    ports:
+      - "10551:10551"
+    volumes:
+      - ./ctf01d-automation-training/data:/app/data
+      - ./checker_mspd:/app/checker_mspd
+    restart: unless-stopped
+    networks:
+      - ctf01d_automation_training_net
+
+networks:
+  ctf01d_automation_training_net:
+    driver: bridge

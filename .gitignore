@@ -1,1 +1,3 @@
-/checker/*_MSPD.db
+/checker_mspd/*_MSPD.db
+/vuln-service/service/static/sus
+/vuln-service/db
